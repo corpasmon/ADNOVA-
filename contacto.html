@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | AdNova, agencia de marketing y SEO</title>
+  <meta name="description" content="Contacta con AdNova para impulsar tu marca con estrategias de marketing digital, redes sociales, diseño web y posicionamiento SEO.">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo-adnova" href="index.html" translate="no"><img src="img/logo.png" alt="Logotipo de AdNova"><span>adnova</span></a>
+    <input type="checkbox" id="icono-menu" class="abrir-menu">
+    <label for="icono-menu" class="icono-menu" aria-label="Abrir menú">☰</label>
+    <div class="zona-menu">
+      <nav class="menu-central">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Sobre nosotros</a>
+        <a href="trabaja.html">Trabaja con nosotros</a>
+        <a href="contacto.html" class="pagina-actual">Contacto</a>
+        <a href="tienda.html">Tienda</a>
+      </nav>
+      <div class="accesos-cabecera">
+        <select class="idioma" id="elegir-idioma" translate="no" aria-label="Idioma">
+          <option value="es">🇪🇸 Español</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="ca">🏴 Català</option>
+        </select>
+        <a class="ver-carrito" href="finalizar-compra.html">Carrito (<span id="numero-carrito">0</span>)</a>
+        <a class="boton-negro" href="acceso.html">Área de clientes</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="portada">
+      <div class="caja-web texto-portada">
+        <h1>Contacto</h1>
+        <p class="bajada">Escríbenos y te respondemos en menos de 48 horas laborables.</p>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <div class="caja-web dos-columnas">
+        <div class="recuadro">
+          <h3>Envíanos un mensaje</h3>
+          <form>
+            <div class="campo-formulario"><label for="contacto-nombre">Nombre</label><input id="contacto-nombre" type="text" required></div>
+            <div class="campo-formulario"><label for="contacto-correo">Correo electrónico</label><input id="contacto-correo" type="email" required></div>
+            <div class="campo-formulario"><label for="contacto-mensaje">Mensaje</label><textarea id="contacto-mensaje" required></textarea></div>
+            <button class="boton-negro" type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+        <div class="recuadro">
+          <h3>Datos de contacto</h3>
+          <ul class="correos-adnova">
+            <li><strong>General</strong><span><a href="mailto:info@adnova.es">info@adnova.es</a></span></li>
+            <li><strong>Clientes</strong><span><a href="mailto:clientes@adnova.es">clientes@adnova.es</a></span></li>
+            <li><strong>Talento</strong><span><a href="mailto:talento@adnova.es">talento@adnova.es</a></span></li>
+          </ul>
+          <p>Síguenos en nuestras redes:</p>
+          <div class="redes-contacto">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener">IG</a>
+            <a href="https://x.com/" target="_blank" rel="noopener">X</a>
+            <a href="https://wa.me/34600000000" target="_blank" rel="noopener">WA</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <div class="caja-web">
+        <h2 class="titulo-bloque">Dónde estamos</h2>
+        <div class="mapa-ubicacion">
+          <iframe title="Mapa de situación de AdNova" src="https://www.google.com/maps?q=Monlau+Barcelona&output=embed" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="pie">
+    <div class="caja-web">
+      <div class="columnas-pie">
+        <div>
+          <h3>Páginas</h3>
+          <a href="index.html">Inicio</a>
+          <a href="nosotros.html">Sobre nosotros</a>
+          <a href="trabaja.html">Trabaja con nosotros</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="tienda.html">Tienda</a>
+          <a href="acceso.html">Área de clientes</a>
+          <a href="tienda.html#mi-carrito">Carrito</a>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <a href="mailto:info@adnova.es">info@adnova.es</a>
+          <a href="mailto:clientes@adnova.es">clientes@adnova.es</a>
+          <a href="mailto:talento@adnova.es">talento@adnova.es</a>
+          <a href="contacto.html">Ayuda</a>
+        </div>
+        <div>
+          <h3>Redes</h3>
+          <div class="redes-pie">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://x.com/" target="_blank" rel="noopener">X</a>
+            <a href="https://wa.me/34600000000" target="_blank" rel="noopener">Contáctanos</a>
+          </div>
+        </div>
+        <div>
+          <h3>Dónde estamos</h3>
+          <p translate="no">AdNova</p>
+          <p>Carrer de la Lluna, 42</p>
+          <p>08001 Barcelona</p>
+          <p>Horario: lunes a viernes, de 9:00 a 18:00</p>
+          <a href="https://www.google.com/maps?q=Monlau+Barcelona" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="barra-final">
+        <span translate="no">AdNova · 2026</span>
+        <a href="aviso-legal.html">Aviso legal</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/tienda.js"></script>
+  <script src="js/idioma.js"></script>
+</body>
+</html>

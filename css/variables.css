@@ -1,0 +1,21 @@
+:root {
+  --fondo: #f2f1ee;
+  --blanco: #ffffff;
+  --beige: #e5e2db;
+  --beige-oscuro: #cfcac0;
+  --borde: #dad6cd;
+  --texto: #1a1a1a;
+  --gris: #66635d;
+  --negro: #1a1a1a;
+  --topo: #3b3732;
+  --texto-blanco: #ffffff;
+
+  --letra-titulos: "Space Grotesk", sans-serif;
+  --letra-cuerpo: "DM Sans", sans-serif;
+
+  --redondeo: 32px;
+  --redondeo-pequeno: 16px;
+  --redondeo-pildora: 999px;
+  --ancho-web: 1200px;
+  --margen-web: clamp(1rem, 3vw, 2rem);
+}
