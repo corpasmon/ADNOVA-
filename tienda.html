@@ -18,12 +18,11 @@
 
 <body>
   <header class="cabecera">
-    <a class="logo-adnova" href="index.html" translate="no"><img src="img/logo.png"
-        alt="Logotipo de AdNova"><span>adnova</span></a>
+    <a class="logo-adnova" href="index.html" translate="no"><img src="img/logo.png" alt="" width="40" height="40"><span>adnova</span></a>
     <input type="checkbox" id="icono-menu" class="abrir-menu">
-    <label for="icono-menu" class="icono-menu" aria-label="Abrir menú">☰</label>
+    <label for="icono-menu" class="icono-menu" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></label>
     <div class="zona-menu">
-      <nav class="menu-central">
+      <nav class="menu-central" aria-label="Principal">
         <a href="index.html">Inicio</a>
         <a href="nosotros.html">Sobre nosotros</a>
         <a href="trabaja.html">Trabaja con nosotros</a>
@@ -32,22 +31,28 @@
       </nav>
       <div class="accesos-cabecera">
         <select class="idioma" id="elegir-idioma" translate="no" aria-label="Idioma">
-          <option value="es">🇪🇸 Español</option>
-          <option value="en">🇬🇧 English</option>
-          <option value="ca">🏴 Català</option>
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="ca">CA</option>
         </select>
-        <a class="ver-carrito" href="finalizar-compra.html">Carrito (<span id="numero-carrito">0</span>)</a>
         <a class="boton-negro" href="acceso.html">Área de clientes</a>
       </div>
     </div>
+    <a class="ver-carrito" href="finalizar-compra.html" aria-label="Ver carrito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+      <span id="numero-carrito"></span>
+    </a>
   </header>
   <main>
+    <section class="portada">
+      <div class="caja-web texto-portada">
+        <h1>Packs de servicios</h1>
+        <p class="bajada">Selecciona el nivel adecuado para cada servicio. Los servicios mensuales incluyen descuentos por permanencia: un 10 % en contratos trimestrales y un 20 % en contratos anuales.</p>
+      </div>
+    </section>
+
     <section class="bloque" id="catalogo">
       <div class="caja-web">
-        <h1 class="titulo-bloque">Packs de servicios</h1>
-        <p class="texto-bloque">Elige un pack por servicio. Si añades otro nivel del mismo servicio, sustituye al
-          anterior.</p>
-
         <input type="radio" name="filtro-servicio" id="filtro-todos" class="elegir-servicio">
         <input type="radio" name="filtro-servicio" id="filtro-redes" class="elegir-servicio" checked>
         <input type="radio" name="filtro-servicio" id="filtro-identidad" class="elegir-servicio">
@@ -72,8 +77,12 @@
           <div class="catalogo-packs">
             <div class="bloque-servicio bloque-redes">
               <div class="titulo-servicio">
-                <h2>Redes sociales</h2>
-                <span class="etiqueta">Servicio mensual</span>
+                <h2>Redes sociales <span class="etiqueta">Servicio mensual</span></h2>
+                <div class="plazos">
+                  <input type="radio" name="plazo-redes" id="plazo-redes-1" value="1" checked><label for="plazo-redes-1">Mensual</label>
+                  <input type="radio" name="plazo-redes" id="plazo-redes-3" value="3"><label for="plazo-redes-3">Trimestral <span>-10 %</span></label>
+                  <input type="radio" name="plazo-redes" id="plazo-redes-12" value="12"><label for="plazo-redes-12">Anual <span>-20 %</span></label>
+                </div>
               </div>
               <div class="tres-niveles">
                 <article class="caja-pack">
@@ -83,40 +92,27 @@
                     <li>8 publicaciones al mes</li>
                     <li>Informe mensual</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-redes-1">Duración</label>
-                    <select id="dur-redes-1">
-                      <option value="1">1 mes · 350 €</option>
-                      <option value="3">3 meses (-10 %) · 945 €</option>
-                      <option value="6">6 meses (-15 %) · 1.785 €</option>
-                      <option value="12">12 meses (-3 %) · 4.074 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">350 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">350 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Redes sociales"
-                    data-nombre="Esencial" data-precio="350" data-duracion-id="dur-redes-1"
-                    data-descuento-anual="3">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Redes sociales" data-nombre="Esencial" data-precio="350" data-plazo="redes">Añadir al carrito</button>
                 </article>
-                <article class="caja-pack">
+                <article class="caja-pack pack-recomendado">
+                  <span class="etiqueta recomendado">Recomendado</span>
                   <h3>Avanzado</h3>
                   <ul>
                     <li>3 perfiles sociales</li>
                     <li>12 publicaciones al mes</li>
                     <li>Gestión de comunidad</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-redes-2">Duración</label>
-                    <select id="dur-redes-2">
-                      <option value="1">1 mes · 450 €</option>
-                      <option value="3">3 meses (-10 %) · 1.215 €</option>
-                      <option value="6">6 meses (-15 %) · 2.295 €</option>
-                      <option value="12">12 meses (-5 %) · 5.130 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">450 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">450 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Redes sociales"
-                    data-nombre="Avanzado" data-precio="450" data-duracion-id="dur-redes-2"
-                    data-descuento-anual="5">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Redes sociales" data-nombre="Avanzado" data-precio="450" data-plazo="redes">Añadir al carrito</button>
                 </article>
                 <article class="caja-pack">
                   <h3>Premium</h3>
@@ -125,27 +121,18 @@
                     <li>20 publicaciones al mes</li>
                     <li>Estrategia y seguimiento</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-redes-3">Duración</label>
-                    <select id="dur-redes-3">
-                      <option value="1">1 mes · 700 €</option>
-                      <option value="3">3 meses (-10 %) · 1.890 €</option>
-                      <option value="6">6 meses (-15 %) · 3.570 €</option>
-                      <option value="12">12 meses (-10 %) · 7.560 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">700 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">700 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Redes sociales"
-                    data-nombre="Premium" data-precio="700" data-duracion-id="dur-redes-3"
-                    data-descuento-anual="10">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Redes sociales" data-nombre="Premium" data-precio="700" data-plazo="redes">Añadir al carrito</button>
                 </article>
               </div>
             </div>
-
             <div class="bloque-servicio bloque-identidad">
               <div class="titulo-servicio">
-                <h2>Identidad de marca</h2>
-                <span class="etiqueta">Pago único</span>
+                <h2>Identidad de marca <span class="etiqueta">Pago único</span></h2>
               </div>
               <div class="tres-niveles">
                 <article class="caja-pack">
@@ -155,20 +142,27 @@
                     <li>Paleta de colores</li>
                     <li>Tipografía corporativa</li>
                   </ul>
-                  <p class="precio-pack">600 €</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Identidad de marca"
-                    data-nombre="Esencial" data-precio="600">Añadir al carrito</button>
+                  <div class="zona-precio">
+                    <p class="precio-pack">600 €</p>
+                    <p class="detalle-precio">Pago único</p>
+                    <span class="insignia-ahorro"></span>
+                  </div>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Identidad de marca" data-nombre="Esencial" data-precio="600">Añadir al carrito</button>
                 </article>
-                <article class="caja-pack">
+                <article class="caja-pack pack-recomendado">
+                  <span class="etiqueta recomendado">Recomendado</span>
                   <h3>Avanzado</h3>
                   <ul>
                     <li>Logotipo y variantes</li>
                     <li>Manual básico de marca</li>
                     <li>Plantillas para redes</li>
                   </ul>
-                  <p class="precio-pack">900 €</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Identidad de marca"
-                    data-nombre="Avanzado" data-precio="900">Añadir al carrito</button>
+                  <div class="zona-precio">
+                    <p class="precio-pack">900 €</p>
+                    <p class="detalle-precio">Pago único</p>
+                    <span class="insignia-ahorro"></span>
+                  </div>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Identidad de marca" data-nombre="Avanzado" data-precio="900">Añadir al carrito</button>
                 </article>
                 <article class="caja-pack">
                   <h3>Premium</h3>
@@ -177,17 +171,18 @@
                     <li>Manual de marca extenso</li>
                     <li>Papelería y aplicaciones</li>
                   </ul>
-                  <p class="precio-pack">1.400 €</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Identidad de marca"
-                    data-nombre="Premium" data-precio="1400">Añadir al carrito</button>
+                  <div class="zona-precio">
+                    <p class="precio-pack">1.400 €</p>
+                    <p class="detalle-precio">Pago único</p>
+                    <span class="insignia-ahorro"></span>
+                  </div>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Identidad de marca" data-nombre="Premium" data-precio="1400">Añadir al carrito</button>
                 </article>
               </div>
             </div>
-
             <div class="bloque-servicio bloque-audiovisual">
               <div class="titulo-servicio">
-                <h2>Edición audiovisual</h2>
-                <span class="etiqueta">Pago único</span>
+                <h2>Edición audiovisual <span class="etiqueta">Pago único</span></h2>
               </div>
               <div class="tres-niveles">
                 <article class="caja-pack">
@@ -197,20 +192,27 @@
                     <li>Subtítulos y ritmo</li>
                     <li>Formato vertical</li>
                   </ul>
-                  <p class="precio-pack">400 €</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Edición audiovisual"
-                    data-nombre="Esencial" data-precio="400">Añadir al carrito</button>
+                  <div class="zona-precio">
+                    <p class="precio-pack">400 €</p>
+                    <p class="detalle-precio">Pago único</p>
+                    <span class="insignia-ahorro"></span>
+                  </div>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Edición audiovisual" data-nombre="Esencial" data-precio="400">Añadir al carrito</button>
                 </article>
-                <article class="caja-pack">
+                <article class="caja-pack pack-recomendado">
+                  <span class="etiqueta recomendado">Recomendado</span>
                   <h3>Avanzado</h3>
                   <ul>
                     <li>4 vídeos cortos</li>
                     <li>Gráficos y transiciones</li>
                     <li>Ajuste de color</li>
                   </ul>
-                  <p class="precio-pack">650 €</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Edición audiovisual"
-                    data-nombre="Avanzado" data-precio="650">Añadir al carrito</button>
+                  <div class="zona-precio">
+                    <p class="precio-pack">650 €</p>
+                    <p class="detalle-precio">Pago único</p>
+                    <span class="insignia-ahorro"></span>
+                  </div>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Edición audiovisual" data-nombre="Avanzado" data-precio="650">Añadir al carrito</button>
                 </article>
                 <article class="caja-pack">
                   <h3>Premium</h3>
@@ -219,17 +221,23 @@
                     <li>4 adaptaciones para redes</li>
                     <li>Postproducción avanzada</li>
                   </ul>
-                  <p class="precio-pack">1.200 €</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Edición audiovisual"
-                    data-nombre="Premium" data-precio="1200">Añadir al carrito</button>
+                  <div class="zona-precio">
+                    <p class="precio-pack">1.200 €</p>
+                    <p class="detalle-precio">Pago único</p>
+                    <span class="insignia-ahorro"></span>
+                  </div>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Edición audiovisual" data-nombre="Premium" data-precio="1200">Añadir al carrito</button>
                 </article>
               </div>
             </div>
-
             <div class="bloque-servicio bloque-marketing">
               <div class="titulo-servicio">
-                <h2>Marketing y campañas</h2>
-                <span class="etiqueta">Servicio mensual</span>
+                <h2>Marketing y campañas <span class="etiqueta">Servicio mensual</span></h2>
+                <div class="plazos">
+                  <input type="radio" name="plazo-marketing" id="plazo-marketing-1" value="1" checked><label for="plazo-marketing-1">Mensual</label>
+                  <input type="radio" name="plazo-marketing" id="plazo-marketing-3" value="3"><label for="plazo-marketing-3">Trimestral <span>-10 %</span></label>
+                  <input type="radio" name="plazo-marketing" id="plazo-marketing-12" value="12"><label for="plazo-marketing-12">Anual <span>-20 %</span></label>
+                </div>
               </div>
               <div class="tres-niveles">
                 <article class="caja-pack">
@@ -239,40 +247,27 @@
                     <li>Segmentación básica</li>
                     <li>Informe mensual</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-camp-1">Duración</label>
-                    <select id="dur-camp-1">
-                      <option value="1">1 mes · 400 €</option>
-                      <option value="3">3 meses (-10 %) · 1.080 €</option>
-                      <option value="6">6 meses (-15 %) · 2.040 €</option>
-                      <option value="12">12 meses (-3 %) · 4.656 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">400 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">400 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Marketing y campañas"
-                    data-nombre="Esencial" data-precio="400" data-duracion-id="dur-camp-1"
-                    data-descuento-anual="3">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Marketing y campañas" data-nombre="Esencial" data-precio="400" data-plazo="marketing">Añadir al carrito</button>
                 </article>
-                <article class="caja-pack">
+                <article class="caja-pack pack-recomendado">
+                  <span class="etiqueta recomendado">Recomendado</span>
                   <h3>Avanzado</h3>
                   <ul>
                     <li>3 campañas activas</li>
                     <li>Pruebas de anuncios</li>
                     <li>Optimización quincenal</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-camp-2">Duración</label>
-                    <select id="dur-camp-2">
-                      <option value="1">1 mes · 650 €</option>
-                      <option value="3">3 meses (-10 %) · 1.755 €</option>
-                      <option value="6">6 meses (-15 %) · 3.315 €</option>
-                      <option value="12">12 meses (-5 %) · 7.410 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">650 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">650 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Marketing y campañas"
-                    data-nombre="Avanzado" data-precio="650" data-duracion-id="dur-camp-2"
-                    data-descuento-anual="5">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Marketing y campañas" data-nombre="Avanzado" data-precio="650" data-plazo="marketing">Añadir al carrito</button>
                 </article>
                 <article class="caja-pack">
                   <h3>Premium</h3>
@@ -281,27 +276,18 @@
                     <li>Análisis de conversión</li>
                     <li>Seguimiento semanal</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-camp-3">Duración</label>
-                    <select id="dur-camp-3">
-                      <option value="1">1 mes · 1.000 €</option>
-                      <option value="3">3 meses (-10 %) · 2.700 €</option>
-                      <option value="6">6 meses (-15 %) · 5.100 €</option>
-                      <option value="12">12 meses (-10 %) · 10.800 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">1.000 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">1.000 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Marketing y campañas"
-                    data-nombre="Premium" data-precio="1000" data-duracion-id="dur-camp-3"
-                    data-descuento-anual="10">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Marketing y campañas" data-nombre="Premium" data-precio="1000" data-plazo="marketing">Añadir al carrito</button>
                 </article>
               </div>
             </div>
-
             <div class="bloque-servicio bloque-web">
               <div class="titulo-servicio">
-                <h2>Diseño web</h2>
-                <span class="etiqueta">Pago único</span>
+                <h2>Diseño web <span class="etiqueta">Pago único</span></h2>
               </div>
               <div class="tres-niveles">
                 <article class="caja-pack">
@@ -311,20 +297,27 @@
                     <li>Diseño adaptable</li>
                     <li>Formulario de contacto</li>
                   </ul>
-                  <p class="precio-pack">3.000 €</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Diseño web"
-                    data-nombre="Esencial" data-precio="3000">Añadir al carrito</button>
+                  <div class="zona-precio">
+                    <p class="precio-pack">3.000 €</p>
+                    <p class="detalle-precio">Pago único</p>
+                    <span class="insignia-ahorro"></span>
+                  </div>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Diseño web" data-nombre="Esencial" data-precio="3000">Añadir al carrito</button>
                 </article>
-                <article class="caja-pack">
+                <article class="caja-pack pack-recomendado">
+                  <span class="etiqueta recomendado">Recomendado</span>
                   <h3>Avanzado</h3>
                   <ul>
                     <li>Web corporativa (5 páginas)</li>
                     <li>Optimización de velocidad</li>
                     <li>Posicionamiento inicial</li>
                   </ul>
-                  <p class="precio-pack">5.000 €</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Diseño web"
-                    data-nombre="Avanzado" data-precio="5000">Añadir al carrito</button>
+                  <div class="zona-precio">
+                    <p class="precio-pack">5.000 €</p>
+                    <p class="detalle-precio">Pago único</p>
+                    <span class="insignia-ahorro"></span>
+                  </div>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Diseño web" data-nombre="Avanzado" data-precio="5000">Añadir al carrito</button>
                 </article>
                 <article class="caja-pack">
                   <h3>Premium</h3>
@@ -333,17 +326,23 @@
                     <li>Diseño a medida</li>
                     <li>Mantenimiento inicial</li>
                   </ul>
-                  <p class="precio-pack">8.500 €</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Diseño web" data-nombre="Premium"
-                    data-precio="8500">Añadir al carrito</button>
+                  <div class="zona-precio">
+                    <p class="precio-pack">8.500 €</p>
+                    <p class="detalle-precio">Pago único</p>
+                    <span class="insignia-ahorro"></span>
+                  </div>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Diseño web" data-nombre="Premium" data-precio="8500">Añadir al carrito</button>
                 </article>
               </div>
             </div>
-
             <div class="bloque-servicio bloque-contenido">
               <div class="titulo-servicio">
-                <h2>Creación de contenido</h2>
-                <span class="etiqueta">Servicio mensual</span>
+                <h2>Creación de contenido <span class="etiqueta">Servicio mensual</span></h2>
+                <div class="plazos">
+                  <input type="radio" name="plazo-contenido" id="plazo-contenido-1" value="1" checked><label for="plazo-contenido-1">Mensual</label>
+                  <input type="radio" name="plazo-contenido" id="plazo-contenido-3" value="3"><label for="plazo-contenido-3">Trimestral <span>-10 %</span></label>
+                  <input type="radio" name="plazo-contenido" id="plazo-contenido-12" value="12"><label for="plazo-contenido-12">Anual <span>-20 %</span></label>
+                </div>
               </div>
               <div class="tres-niveles">
                 <article class="caja-pack">
@@ -353,40 +352,27 @@
                     <li>Textos para redes</li>
                     <li>Revisión de estilo</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-cont-1">Duración</label>
-                    <select id="dur-cont-1">
-                      <option value="1">1 mes · 300 €</option>
-                      <option value="3">3 meses (-10 %) · 810 €</option>
-                      <option value="6">6 meses (-15 %) · 1.530 €</option>
-                      <option value="12">12 meses (-3 %) · 3.492 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">300 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">300 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Creación de contenido"
-                    data-nombre="Esencial" data-precio="300" data-duracion-id="dur-cont-1"
-                    data-descuento-anual="3">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Creación de contenido" data-nombre="Esencial" data-precio="300" data-plazo="contenido">Añadir al carrito</button>
                 </article>
-                <article class="caja-pack">
+                <article class="caja-pack pack-recomendado">
+                  <span class="etiqueta recomendado">Recomendado</span>
                   <h3>Avanzado</h3>
                   <ul>
                     <li>4 artículos de blog</li>
                     <li>Guiones para vídeo</li>
                     <li>Calendario editorial</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-cont-2">Duración</label>
-                    <select id="dur-cont-2">
-                      <option value="1">1 mes · 500 €</option>
-                      <option value="3">3 meses (-10 %) · 1.350 €</option>
-                      <option value="6">6 meses (-15 %) · 2.550 €</option>
-                      <option value="12">12 meses (-5 %) · 5.700 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">500 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">500 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Creación de contenido"
-                    data-nombre="Avanzado" data-precio="500" data-duracion-id="dur-cont-2"
-                    data-descuento-anual="5">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Creación de contenido" data-nombre="Avanzado" data-precio="500" data-plazo="contenido">Añadir al carrito</button>
                 </article>
                 <article class="caja-pack">
                   <h3>Premium</h3>
@@ -395,27 +381,23 @@
                     <li>Sesión fotográfica</li>
                     <li>Tono de voz de marca</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-cont-3">Duración</label>
-                    <select id="dur-cont-3">
-                      <option value="1">1 mes · 850 €</option>
-                      <option value="3">3 meses (-10 %) · 2.295 €</option>
-                      <option value="6">6 meses (-15 %) · 4.335 €</option>
-                      <option value="12">12 meses (-10 %) · 9.180 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">850 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">850 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Creación de contenido"
-                    data-nombre="Premium" data-precio="850" data-duracion-id="dur-cont-3"
-                    data-descuento-anual="10">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Creación de contenido" data-nombre="Premium" data-precio="850" data-plazo="contenido">Añadir al carrito</button>
                 </article>
               </div>
             </div>
-
             <div class="bloque-servicio bloque-seo">
               <div class="titulo-servicio">
-                <h2>Posicionamiento SEO</h2>
-                <span class="etiqueta">Servicio mensual</span>
+                <h2>Posicionamiento SEO <span class="etiqueta">Servicio mensual</span></h2>
+                <div class="plazos">
+                  <input type="radio" name="plazo-seo" id="plazo-seo-1" value="1" checked><label for="plazo-seo-1">Mensual</label>
+                  <input type="radio" name="plazo-seo" id="plazo-seo-3" value="3"><label for="plazo-seo-3">Trimestral <span>-10 %</span></label>
+                  <input type="radio" name="plazo-seo" id="plazo-seo-12" value="12"><label for="plazo-seo-12">Anual <span>-20 %</span></label>
+                </div>
               </div>
               <div class="tres-niveles">
                 <article class="caja-pack">
@@ -425,40 +407,27 @@
                     <li>Optimización de ficha local</li>
                     <li>Informe mensual de visitas</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-seo-1">Duración</label>
-                    <select id="dur-seo-1">
-                      <option value="1">1 mes · 350 €</option>
-                      <option value="3">3 meses (-10 %) · 945 €</option>
-                      <option value="6">6 meses (-15 %) · 1.785 €</option>
-                      <option value="12">12 meses (-3 %) · 4.074 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">350 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">350 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Posicionamiento SEO"
-                    data-nombre="SEO Local" data-precio="350" data-duracion-id="dur-seo-1"
-                    data-descuento-anual="3">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Posicionamiento SEO" data-nombre="SEO Local" data-precio="350" data-plazo="seo">Añadir al carrito</button>
                 </article>
-                <article class="caja-pack">
+                <article class="caja-pack pack-recomendado">
+                  <span class="etiqueta recomendado">Recomendado</span>
                   <h3>SEO Crecimiento</h3>
                   <ul>
                     <li>Estudio de palabras clave</li>
                     <li>Optimización SEO en la web</li>
                     <li>Seguimiento de posiciones</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-seo-2">Duración</label>
-                    <select id="dur-seo-2">
-                      <option value="1">1 mes · 550 €</option>
-                      <option value="3">3 meses (-10 %) · 1.485 €</option>
-                      <option value="6">6 meses (-15 %) · 2.805 €</option>
-                      <option value="12">12 meses (-5 %) · 6.270 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">550 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">550 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Posicionamiento SEO"
-                    data-nombre="SEO Crecimiento" data-precio="550" data-duracion-id="dur-seo-2"
-                    data-descuento-anual="5">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Posicionamiento SEO" data-nombre="SEO Crecimiento" data-precio="550" data-plazo="seo">Añadir al carrito</button>
                 </article>
                 <article class="caja-pack">
                   <h3>SEO Integral</h3>
@@ -467,19 +436,12 @@
                     <li>Estrategia de contenidos SEO</li>
                     <li>Análisis de competencia</li>
                   </ul>
-                  <div class="elegir-meses">
-                    <label for="dur-seo-3">Duración</label>
-                    <select id="dur-seo-3">
-                      <option value="1">1 mes · 900 €</option>
-                      <option value="3">3 meses (-10 %) · 2.430 €</option>
-                      <option value="6">6 meses (-15 %) · 4.590 €</option>
-                      <option value="12">12 meses (-10 %) · 9.720 €</option>
-                    </select>
+                  <div class="zona-precio">
+                    <p class="precio-pack">900 € <small>/ mes</small></p>
+                    <p class="detalle-precio">Sin permanencia</p>
+                    <span class="insignia-ahorro"></span>
                   </div>
-                  <p class="precio-pack">900 € / mes</p>
-                  <button type="button" class="boton-negro anadir-pack" data-servicio="Posicionamiento SEO"
-                    data-nombre="SEO Integral" data-precio="900" data-duracion-id="dur-seo-3"
-                    data-descuento-anual="10">Añadir al carrito</button>
+                  <button type="button" class="boton-negro anadir-pack" data-servicio="Posicionamiento SEO" data-nombre="SEO Integral" data-precio="900" data-plazo="seo">Añadir al carrito</button>
                 </article>
               </div>
             </div>
@@ -489,31 +451,46 @@
             <h3>Tu carrito</h3>
             <div class="sin-productos" id="sin-productos">
               <p>Tu carrito está vacío.</p>
-              <a class="boton-negro" href="#catalogo">Ver packs</a>
+              <p>Añade un pack para ver el total.</p>
             </div>
             <div class="con-productos" id="con-productos">
               <div class="productos-elegidos" id="lista-productos"></div>
+              <div class="linea-total linea-ahorro" id="linea-ahorro"><span>Ahorro por permanencia</span><span id="importe-ahorro">0 €</span></div>
               <div class="linea-total"><span>Subtotal</span><span id="importe-base">0 €</span></div>
               <div class="linea-total"><span>IVA (21 %)</span><span id="importe-iva">0 €</span></div>
               <div class="linea-total total-final"><span>Total</span><span id="importe-total">0 €</span></div>
             </div>
             <a class="boton-negro" id="ir-a-pagar" href="finalizar-compra.html">Finalizar compra</a>
             <p class="aviso-sin-packs" id="aviso-sin-packs">Añade al menos un pack antes de finalizar la compra.</p>
-            <p class="nota-carrito">Solo se incluye un pack por servicio.</p>
-            <p class="nota-carrito">Los gastos externos de terceros (hosting, dominios, licencias de software,
-              herramientas o créditos de IA que requiera el servicio) corren a cargo del cliente.</p>
+            <p class="nota-carrito">Si añades otro nivel del mismo servicio, sustituye al anterior. Los gastos externos (hosting, dominios, licencias, herramientas o créditos de IA) corren a cargo del cliente.</p>
           </aside>
         </div>
       </div>
     </section>
-    <section class="bloque">
+    <section class="bloque" id="preguntas">
       <div class="caja-web">
-        <div class="cta-final">
-          <div>
-            <h2>¿Hablamos de tu proyecto?</h2>
-            <p>Cuéntanos qué necesita tu marca y te preparamos una propuesta a medida.</p>
-          </div>
-          <a class="boton-negro" href="contacto.html">Contáctanos</a>
+        <h2 class="titulo-bloque cabeza-bloque">Preguntas frecuentes</h2>
+        <div class="lista-preguntas">
+          <details class="pregunta">
+            <summary>¿Qué significa la permanencia?</summary>
+            <p>En los servicios mensuales puedes contratar un mes sin compromiso, tres meses con un 10 % de descuento o un año con un 20 % de descuento. El precio se mantiene durante todo el periodo contratado.</p>
+          </details>
+          <details class="pregunta">
+            <summary>¿Los precios incluyen IVA?</summary>
+            <p>No. Los precios de los packs no incluyen IVA. El 21 % se añade en el carrito y aparece desglosado antes de confirmar el pedido.</p>
+          </details>
+          <details class="pregunta">
+            <summary>¿Puedo cambiar de pack más adelante?</summary>
+            <p>Sí. Si necesitas más o menos servicios, te ayudamos a pasar a otro nivel al terminar el periodo contratado.</p>
+          </details>
+          <details class="pregunta">
+            <summary>¿Cuándo se realiza el pago?</summary>
+            <p>Al confirmar el pedido no se cobra nada. Nuestro equipo revisa los datos y se pone en contacto contigo para cerrar los detalles antes del pago.</p>
+          </details>
+          <details class="pregunta">
+            <summary>¿Qué gastos no están incluidos?</summary>
+            <p>Los gastos de terceros, como hosting, dominios, licencias de software, herramientas o créditos de IA, corren a cargo del cliente.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -521,37 +498,30 @@
   <footer class="pie">
     <div class="caja-web">
       <div class="columnas-pie">
+        <div class="marca-pie">
+          <a class="logo-adnova" href="index.html" translate="no"><img src="img/logo.png" alt="" width="40" height="40"><span>adnova</span></a>
+          <p>Marketing, diseño y contenido para marcas que quieren crecer.</p>
+        </div>
         <div>
           <h3>Páginas</h3>
-          <a href="index.html">Inicio</a>
           <a href="nosotros.html">Sobre nosotros</a>
           <a href="trabaja.html">Trabaja con nosotros</a>
-          <a href="contacto.html">Contacto</a>
           <a href="tienda.html">Tienda</a>
           <a href="acceso.html">Área de clientes</a>
-          <a href="tienda.html#mi-carrito">Carrito</a>
+          <a href="contacto.html">Contacto</a>
         </div>
         <div>
           <h3>Contacto</h3>
           <a href="mailto:info@adnova.es">info@adnova.es</a>
           <a href="mailto:clientes@adnova.es">clientes@adnova.es</a>
           <a href="mailto:talento@adnova.es">talento@adnova.es</a>
-          <a href="contacto.html">Ayuda</a>
-        </div>
-        <div>
-          <h3>Redes</h3>
-          <div class="redes-pie">
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://x.com/" target="_blank" rel="noopener">X</a>
-            <a href="https://wa.me/34600000000" target="_blank" rel="noopener">Contáctanos</a>
-          </div>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://x.com/" target="_blank" rel="noopener">X</a>
         </div>
         <div>
           <h3>Dónde estamos</h3>
-          <p translate="no">AdNova</p>
-          <p>Carrer de la Lluna, 42</p>
-          <p>08001 Barcelona</p>
-          <p>Horario: lunes a viernes, de 9:00 a 18:00</p>
+          <p>Carrer de la Lluna, 42<br>08001 Barcelona</p>
+          <p>Lunes a viernes, de 9:00 a 18:00</p>
           <a href="https://www.google.com/maps?q=Monlau+Barcelona" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
       </div>
@@ -561,14 +531,17 @@
       </div>
     </div>
   </footer>
-  <a class="boton-ayuda" href="https://wa.me/34600000000" target="_blank" rel="noopener"
-    aria-label="Atención al cliente por WhatsApp">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-      stroke-linejoin="round" aria-hidden="true" focusable="false">
-      <path
-        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-    </svg>
-  </a>
+  <div class="redes-laterales">
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5"/></svg>
+    </a>
+    <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.3h3.3l-7.2 8.3 8.5 11.2h-6.6l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7.1 4.1H5.1z"/></svg>
+    </a>
+    <a href="https://wa.me/34600000000" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+  </div>
   <script src="js/tienda.js"></script>
   <script src="js/idioma.js"></script>
 </body>

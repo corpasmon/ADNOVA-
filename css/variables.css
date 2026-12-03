@@ -1,21 +1,27 @@
 :root {
-  --fondo: #f2f1ee;
-  --blanco: #ffffff;
-  --beige: #e5e2db;
-  --beige-oscuro: #cfcac0;
-  --borde: #dad6cd;
-  --texto: #1a1a1a;
-  --gris: #66635d;
-  --negro: #1a1a1a;
+  /* Colores: papel cálido, tinta y un verde solo para el ahorro */
+  --fondo: #f4f2ee;
+  --blanco: #fffefc;
+  --beige: #e9e5dd;
+  --beige-oscuro: #d3cdc2;
+  --borde: #e0dbd2;
+  --texto: #191817;
+  --gris: #5f5b55;
+  --negro: #191817;
   --topo: #3b3732;
-  --texto-blanco: #ffffff;
+  --texto-blanco: #fffefc;
+  --acento: #2346a8;
+  --acento-claro: #e6ebf6;
+  --gris-claro: #b5b0a8;
+  --verde: #1d6b3f;
+  --verde-fondo: #e6f2ea;
 
   --letra-titulos: "Space Grotesk", sans-serif;
   --letra-cuerpo: "DM Sans", sans-serif;
 
-  --redondeo: 32px;
-  --redondeo-pequeno: 16px;
+  --redondeo: 20px;
+  --redondeo-pequeno: 12px;
   --redondeo-pildora: 999px;
   --ancho-web: 1200px;
-  --margen-web: clamp(1rem, 3vw, 2rem);
+  --margen-web: clamp(1rem, 4vw, 2.5rem);
 }
