@@ -162,9 +162,11 @@
 .mapa-ubicacion { overflow: hidden; border-radius: var(--redondeo); }
 .mapa-ubicacion iframe { width: 100%; height: 340px; border: 0; filter: grayscale(0.6); }
 
+
 .redes-contacto { display: flex; gap: 0.5rem; margin-top: 0.6rem; }
-.redes-contacto a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; height: 2.75rem; padding-inline: 0.9rem; font-weight: 500; font-size: 0.9rem; border: 1px solid var(--beige-oscuro); border-radius: var(--redondeo-pildora); transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
-.redes-contacto a:hover { color: var(--texto-blanco); background: var(--negro); border-color: var(--negro); }
+.redes-contacto a { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; color: var(--texto); background: var(--blanco); border: 1px solid var(--borde); border-radius: 50%; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+.redes-contacto a:hover { color: var(--texto-blanco); background: var(--acento); border-color: var(--acento); }
+.redes-contacto svg { width: 1.2rem; height: 1.2rem; }
 
 .caja-login { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--redondeo); }
 .caja-login h2 { font-size: 1.6rem; margin-bottom: 1.25rem; }
