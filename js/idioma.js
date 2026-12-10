@@ -1,3 +1,13 @@
+// Cabecera: cambia de aspecto cuando la página baja un poco
+window.addEventListener("scroll", function () {
+  var cabecera = document.querySelector(".cabecera");
+  if (window.scrollY > 10) {
+    cabecera.classList.add("con-scroll");
+  } else {
+    cabecera.classList.remove("con-scroll");
+  }
+});
+
 function googleTranslateElementInit() {
   new google.translate.TranslateElement(
     { pageLanguage: "es", includedLanguages: "es,en,ca" },

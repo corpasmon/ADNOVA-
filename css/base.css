@@ -1,6 +1,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; scrollbar-color: var(--beige-oscuro) var(--fondo); }
+
+::selection { color: var(--texto-blanco); background: var(--acento); }
 
 body {
   min-height: 100vh;
@@ -20,6 +22,7 @@ h1, h2, h3 {
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); letter-spacing: -0.035em; }
@@ -96,4 +99,4 @@ ul { list-style: none; }
 
 .campo-formulario textarea { min-height: 7rem; resize: vertical; }
 .acepto-condiciones { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 1.25rem; font-size: 0.95rem; color: var(--gris); }
-.acepto-condiciones input { width: 1.05rem; height: 1.05rem; margin-top: 0.25rem; accent-color: var(--negro); }
+.acepto-condiciones input { width: 1.05rem; height: 1.05rem; margin-top: 0.25rem; accent-color: var(--acento); }
